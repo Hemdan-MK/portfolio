@@ -13,8 +13,22 @@ export function Footer() {
           >
             {BRAND.email}
           </a>
-          <span className="text-[var(--foreground)]/70">{BRAND.linkedinLabel}</span>
-          <span className="text-[var(--foreground)]/70">{BRAND.githubLabel}</span>
+          <a
+            href={BRAND.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[var(--foreground)]/80 transition-colors hover:text-[var(--primary)]"
+          >
+            {BRAND.linkedinLabel}
+          </a>
+          <a
+            href={BRAND.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[var(--foreground)]/80 transition-colors hover:text-[var(--primary)]"
+          >
+            {BRAND.githubLabel}
+          </a>
         </div>
 
         <span>{BRAND.copyright}</span>

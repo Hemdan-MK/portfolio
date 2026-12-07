@@ -21,7 +21,8 @@ export interface ProjectItem {
   title: string;
   stack: string;
   result: string;
-  image: string;
+  mediaType: 'video' | 'long-image' | 'image';
+  mediaSrc: string;
   alt: string;
   href: string;
 }
@@ -35,7 +36,10 @@ export const BRAND = {
     'I build backend systems, React interfaces and the monitoring that keeps them honest.',
   email: 'hemdanmkonline@gmail.com',
   linkedinLabel: 'LinkedIn',
+  linkedinUrl: 'https://www.linkedin.com/in/hemdan-m-k/',
+  linkedinProjectsUrl: 'https://www.linkedin.com/in/hemdan-m-k/details/projects/',
   githubLabel: 'GitHub',
+  githubUrl: 'https://github.com/Hemdan-MK',
   copyright: '© 2026',
 };
 
@@ -140,9 +144,10 @@ export const SELECTED_WORK: ProjectItem[] = [
     stack: 'Node.js · TypeScript · React · Socket.IO · WebRTC · Redis · Docker · AWS · Nginx',
     result:
       'Real-time multiplayer coding platform with matchmaking, live collaboration and Docker-sandboxed execution, deployed on AWS behind Nginx.',
-    image: '/images/codebattle.png',
-    alt: 'Multiplayer coding arena with two glowing cursors',
-    href: '#booking',
+    mediaType: 'long-image',
+    mediaSrc: '/images/codebattle.jpg',
+    alt: 'CodeBattle real-time multiplayer coding platform preview',
+    href: 'https://github.com/Hemdan-MK/Code_Battle',
   },
   {
     id: 'helden',
@@ -150,9 +155,10 @@ export const SELECTED_WORK: ProjectItem[] = [
     stack: 'Node.js · Express.js · MongoDB · EJS · Razorpay · Passport/JWT · PM2',
     result:
       'E-commerce platform with catalogue, cart, coupons, referrals, Razorpay and cash-on-delivery payments.',
-    image: '/images/helden.png',
-    alt: 'E-commerce dashboard with orders on a laptop screen',
-    href: '#booking',
+    mediaType: 'video',
+    mediaSrc: '/media/helden.mp4',
+    alt: 'HELDEN e-commerce platform video walkthrough',
+    href: 'https://github.com/Hemdan-MK/HELDEN',
   },
   {
     id: 'ums',
@@ -160,9 +166,10 @@ export const SELECTED_WORK: ProjectItem[] = [
     stack: 'TypeScript · Express.js · PostgreSQL · Sequelize · React · Redux Toolkit',
     result:
       'TypeScript REST API with JWT auth, Cloudinary uploads and a React client with protected routes.',
-    image: '/images/ums.png',
-    alt: 'Dark terminal window with a live code editor',
-    href: '#booking',
+    mediaType: 'image',
+    mediaSrc: '/images/ums.jpg',
+    alt: 'User Management System dashboard preview',
+    href: 'https://github.com/Hemdan-MK/usermanagement',
   },
 ];
 

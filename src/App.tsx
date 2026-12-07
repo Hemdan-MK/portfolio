@@ -1,79 +1,31 @@
-import { useEffect, useRef, useState } from 'react';
-import { BentoAbout } from './components/BentoAbout';
-import { EducationContact } from './components/EducationContact';
+import { Bio } from './components/Bio';
+import { Booking } from './components/Booking';
+import { CursorDot } from './components/CursorDot';
 import { Experience } from './components/Experience';
+import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
-import { Projects } from './components/Projects';
-import { TechStack } from './components/TechStack';
-import { Toast } from './components/Toast';
-import { PROFILE } from './data/portfolio';
+import { SelectedWork } from './components/SelectedWork';
+import { StackMarquee } from './components/StackMarquee';
+import { UniverseBackground } from './components/UniverseBackground';
+import { WhatIDo } from './components/WhatIDo';
 
 export function App() {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const toastTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-  }, [theme]);
-
-  const showToast = (msg: string) => {
-    setToastMessage(msg);
-    if (toastTimerRef.current) {
-      window.clearTimeout(toastTimerRef.current);
-    }
-    toastTimerRef.current = window.setTimeout(() => {
-      setToastMessage(null);
-    }, 3000);
-  };
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      showToast(`Copied ${PROFILE.email} to clipboard`);
-    } catch {
-      showToast(`Email: ${PROFILE.email}`);
-    }
-  };
-
-  const handlePlaceholderClick = (label: string) => {
-    showToast(`${label} URL is a placeholder — add your link in src/data/portfolio.ts`);
-  };
-
-  const handleFormSubmitSuccess = () => {
-    showToast('Opening your email client with your message...');
-  };
-
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)]">
-      <Navbar
-        theme={theme}
-        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-      />
-
-      <main>
-        <Hero
-          onCopyEmail={handleCopyEmail}
-          onPlaceholderClick={handlePlaceholderClick}
-        />
-        <BentoAbout />
-        <Projects onPlaceholderClick={handlePlaceholderClick} />
+    <div className="relative min-h-screen overflow-x-clip bg-[var(--background)] text-[var(--foreground)]">
+      <UniverseBackground />
+      <CursorDot />
+      <Navbar />
+      <main className="relative z-10">
+        <Hero />
+        <StackMarquee />
+        <WhatIDo />
         <Experience />
-        <TechStack />
-        <EducationContact
-          onCopyEmail={handleCopyEmail}
-          onPlaceholderClick={handlePlaceholderClick}
-          onFormSubmitSuccess={handleFormSubmitSuccess}
-        />
+        <SelectedWork />
+        <Bio />
+        <Booking />
       </main>
-
-      <Toast message={toastMessage} />
+      <Footer />
     </div>
   );
 }

@@ -1,323 +1,190 @@
-export interface Project {
-  id: string;
+export interface WhatIDoItem {
+  index: string;
   title: string;
-  subtitle: string;
-  categories: ('Full-Stack' | 'Backend & APIs' | 'Real-Time & Cloud')[];
+  description: string;
+  tags: string[];
+}
+
+export interface ExperienceRow {
+  type: 'experience' | 'education';
+  role: string;
+  company: string;
+  platform: string;
+  period: string;
   summary: string;
   highlights: string[];
-  stack: string[];
-  githubLabel: string;
-  demoLabel: string;
-  previewType: 'codebattle' | 'helden' | 'ums';
+  stack: string;
 }
 
-export interface ExperienceItem {
-  company: string;
-  role: string;
-  subtitle: string;
-  location: string;
-  period: string;
-  highlights: {
-    label: string;
-    detail: string;
-  }[];
-}
-
-export interface TechCategory {
+export interface ProjectItem {
+  id: string;
   title: string;
-  items: string[];
+  stack: string;
+  result: string;
+  image: string;
+  alt: string;
+  href: string;
 }
 
-export interface EducationItem {
-  degree: string;
-  institution: string;
-  location: string;
-  period: string;
-  note?: string;
-}
-
-export const PROFILE = {
-  name: 'Hemdan M K',
-  role: 'Software Developer',
-  headlineStack: 'Node.js · TypeScript · React · AWS',
-  location: 'Bengaluru, India',
-  phone: '+91 7306159667',
+export const BRAND = {
+  name: 'HEMDAN M K',
+  firstLine: 'HEMDAN',
+  secondLine: 'M K',
+  heroLabel: 'SOFTWARE DEVELOPER · BENGALURU',
+  heroStatement:
+    'I build backend systems, React interfaces and the monitoring that keeps them honest.',
   email: 'hemdanmkonline@gmail.com',
-  githubPlaceholder: '[GitHub]',
-  linkedinPlaceholder: '[LinkedIn]',
-  valueProposition:
-    'I build resilient TypeScript backends, responsive React interfaces, and automated multi-region AWS workflows—shipping high-confidence code from API migration to production observability.',
-  summary:
-    'Software developer with hands-on experience in Node.js, TypeScript, Express.js, React.js, and PostgreSQL on a multi-region AWS platform. I contributed to a Ruby on Rails-to-Node.js API migration, delivered localized React UI features, built Playwright E2E regression suites, and developed an MCP-based AI-assisted monitoring workflow for AWS CloudWatch and HTTP 5xx root-cause analysis.',
+  linkedinLabel: 'LinkedIn',
+  githubLabel: 'GitHub',
+  copyright: '© 2026',
 };
 
-export const BENTO_HIGHLIGHTS = [
+export const NAV_LINKS = [
+  { label: 'Experience', href: '#experience' },
+  { label: 'Work', href: '#work' },
+  { label: 'Stack', href: '#stack' },
+  { label: 'About', href: '#about' },
+];
+
+export const STACK_MARQUEE = [
+  'TypeScript',
+  'Node.js',
+  'Express',
+  'React',
+  'PostgreSQL',
+  'AWS Lambda',
+  'Playwright',
+  'Docker',
+  'Redis',
+  'Socket.IO',
+  'Sequelize',
+  'Snyk',
+];
+
+export const WHAT_I_DO: WhatIDoItem[] = [
   {
-    id: 'platform',
-    title: 'Multi-Region Backend & API Migration',
+    index: '01',
+    title: 'Backend',
     description:
-      'I build and harden TypeScript/Express REST APIs, closing RBAC gaps and triaging 130+ Rails-vs-Node.js parity findings across 26 controllers.',
-    badge: '130+ parity findings',
-    span: 'md:col-span-2',
+      'REST APIs, authorisation and data integrity in TypeScript and Express. I have worked on a Rails-to-Node.js migration and closed the parity gaps along the way.',
+    tags: ['TypeScript', 'Node.js', 'Express', 'PostgreSQL'],
   },
   {
-    id: 'testing',
-    title: '98%+ E2E Pass Rate',
+    index: '02',
+    title: 'Frontend',
     description:
-      'Authored TypeScript Playwright API and UI regression suites integrated with GitHub Actions and AWS CodeBuild across Commercial, Gov, SLED, and DOD environments.',
-    badge: '9 AWS regions',
-    span: 'md:col-span-1',
+      'React and Redux features with permission-gated actions, localisation across ten locales and UI state that stays in sync.',
+    tags: ['React', 'Redux Toolkit', 'Tailwind CSS', 'i18n'],
   },
   {
-    id: 'ai-monitoring',
-    title: 'MCP-Based AI Monitoring',
+    index: '03',
+    title: 'Cloud & AI Tooling',
     description:
-      'Built an MCP workflow combining hourly Lambda HTTP 5xx checks, CloudWatch dashboards, and AI-assisted log analysis to speed up incident root-cause debugging.',
-    badge: 'CloudWatch + Lambda',
-    span: 'md:col-span-1',
-  },
-  {
-    id: 'security-db',
-    title: 'Security & Database Integrity',
-    description:
-      'Remediated 100+ Snyk vulnerabilities across Node.js, Ruby, and Python repos, resolved an S3 IAM ARN disclosure, upgraded Docker images (Node 24.x / AL2023), and fixed cascading delete FK failures in PostgreSQL.',
-    badge: '100+ CVEs resolved',
-    span: 'md:col-span-2',
+      'Multi-region AWS monitoring, CI pipelines and an MCP-based workflow that turns CloudWatch logs into faster root-cause analysis.',
+    tags: ['AWS Lambda', 'CloudWatch', 'Playwright', 'MCP'],
   },
 ];
 
-export const PROJECT_CATEGORIES = [
-  'All',
-  'Full-Stack',
-  'Backend & APIs',
-  'Real-Time & Cloud',
-] as const;
+export const EXPERIENCE_ROWS: ExperienceRow[] = [
+  {
+    type: 'experience',
+    role: 'Software Development Engineer',
+    company: 'Diligent Corporation',
+    platform: 'Diligent One platform (Robotics, ACL AI Studio) · Bengaluru, India',
+    period: 'Nov 2025 – Nov 2026',
+    summary:
+      'Backend, frontend, database optimization, Playwright automation, and MCP-based AWS monitoring across nine deployment regions.',
+    highlights: [
+      'API Migration & Backend: Triaged 130+ Rails-vs-Node.js parity findings, audited 26 controllers, and closed RBAC & validation gaps in TypeScript/Express APIs.',
+      'Frontend & i18n: Delivered React UI features and fixed permission-gated actions, stale state, schedule validation, and messaging across 10 locales.',
+      'Test Automation & DB: Built Playwright TypeScript E2E suites in GitHub Actions & AWS CodeBuild (98%+ pass rate, 9 regions); fixed Sequelize/PostgreSQL FK deletes.',
+      'AI Monitoring & Security: Built MCP CloudWatch & Lambda 5xx monitoring across 9 AWS regions; fixed 100+ Snyk CVEs, S3 ARN leak, and Node 24.x Docker images.',
+    ],
+    stack: 'TypeScript · Node.js · Express · React · PostgreSQL · Playwright · AWS · MCP',
+  },
+  {
+    type: 'education',
+    role: 'Full Stack Developer, Industry Training Program',
+    company: 'Brototype',
+    platform: 'Kozhikode, Kerala, India',
+    period: 'Aug 2024 – Oct 2025',
+    summary:
+      'Intensive full-stack engineering program focused on Node.js, TypeScript, React, Express.js, PostgreSQL, and MongoDB.',
+    highlights: [
+      'Cut API response time by 30% through database query optimization and caching strategies.',
+      'Built CodeBattle — a real-time multiplayer coding arena with Socket.IO, WebRTC, Redis, and Docker-sandboxed execution on AWS.',
+      'Built HELDEN — an e-commerce platform with Google OAuth, OTP verification, Razorpay, wallet/referrals, and sales analytics.',
+    ],
+    stack: 'Node.js · TypeScript · React · Express · PostgreSQL · MongoDB · Redis · Docker',
+  },
+  {
+    type: 'education',
+    role: 'B.Tech, Computer Science and Engineering',
+    company: 'Rajagiri School of Engineering and Technology',
+    platform: 'Kochi, Kerala, India',
+    period: '2020 – 2024',
+    summary:
+      'Four-year undergraduate engineering degree in Computer Science, building core foundations in software systems and algorithms.',
+    highlights: [
+      'Studied data structures, algorithms, operating systems, computer networks, and relational database management systems.',
+      'Applied software engineering principles and object-oriented design across academic and personal web development projects.',
+    ],
+    stack: 'Computer Science · Algorithms · Operating Systems · DBMS · Networks',
+  },
+];
 
-export const PROJECTS: Project[] = [
+export const SELECTED_WORK: ProjectItem[] = [
   {
     id: 'codebattle',
     title: 'CodeBattle',
-    subtitle: 'Real-Time Multiplayer Coding Platform',
-    categories: ['Full-Stack', 'Real-Time & Cloud'],
-    summary:
-      'Built a real-time competitive coding platform where developers matchmake, chat, collaborate, and execute code inside isolated Docker sandboxes.',
-    highlights: [
-      'Real-time matchmaking, live chat, and collaborative code editing via Socket.IO & WebRTC.',
-      'Isolated Docker-sandboxed code execution with Redis-backed state and JWT authentication.',
-      'Deployed on AWS behind Nginx reverse proxy for production routing.',
-    ],
-    stack: [
-      'Node.js',
-      'TypeScript',
-      'React',
-      'Socket.IO',
-      'WebRTC',
-      'Redis',
-      'MongoDB',
-      'Docker',
-      'AWS',
-      'Nginx',
-    ],
-    githubLabel: '[CodeBattle GitHub]',
-    demoLabel: '[Live Demo]',
-    previewType: 'codebattle',
+    stack: 'Node.js · TypeScript · React · Socket.IO · WebRTC · Redis · Docker · AWS · Nginx',
+    result:
+      'Real-time multiplayer coding platform with matchmaking, live collaboration and Docker-sandboxed execution, deployed on AWS behind Nginx.',
+    image: '/images/codebattle.png',
+    alt: 'Multiplayer coding arena with two glowing cursors',
+    href: '#booking',
   },
   {
     id: 'helden',
     title: 'HELDEN',
-    subtitle: 'E-commerce Platform',
-    categories: ['Full-Stack', 'Backend & APIs'],
-    summary:
-      'Engineered complete customer and admin e-commerce workflows with multi-provider authentication, wallet/referral mechanics, and integrated payments.',
-    highlights: [
-      'Customer & admin flows covering catalog, cart, orders, coupons, wallet, referrals, and sales analytics.',
-      'Secured with Google OAuth, OTP verification, and Passport/JWT authentication.',
-      'Integrated Razorpay and cash-on-delivery payments, managed in production with PM2.',
-    ],
-    stack: [
-      'Node.js',
-      'Express.js',
-      'MongoDB',
-      'EJS',
-      'Razorpay',
-      'Passport/JWT',
-      'PM2',
-    ],
-    githubLabel: '[HELDEN GitHub]',
-    demoLabel: '[Live Demo]',
-    previewType: 'helden',
+    stack: 'Node.js · Express.js · MongoDB · EJS · Razorpay · Passport/JWT · PM2',
+    result:
+      'E-commerce platform with catalogue, cart, coupons, referrals, Razorpay and cash-on-delivery payments.',
+    image: '/images/helden.png',
+    alt: 'E-commerce dashboard with orders on a laptop screen',
+    href: '#booking',
   },
   {
-    id: 'user-management',
+    id: 'ums',
     title: 'User Management System',
-    subtitle: 'Layered TypeScript REST API & Redux Client',
-    categories: ['Full-Stack', 'Backend & APIs'],
-    summary:
-      'Architected a cleanly layered TypeScript REST API and paired React client for secure user lifecycle management and media uploads.',
-    highlights: [
-      'Structured backend across controllers, services, middleware, and Sequelize models on PostgreSQL.',
-      'Implemented bcrypt password hashing, JWT authentication, and Cloudinary media uploads.',
-      'Built a React client with Redux Toolkit state management and protected route guards.',
-    ],
-    stack: [
-      'TypeScript',
-      'Express.js',
-      'PostgreSQL',
-      'Sequelize',
-      'React',
-      'Redux Toolkit',
-    ],
-    githubLabel: '[User Management GitHub]',
-    demoLabel: '[Live Demo]',
-    previewType: 'ums',
+    stack: 'TypeScript · Express.js · PostgreSQL · Sequelize · React · Redux Toolkit',
+    result:
+      'TypeScript REST API with JWT auth, Cloudinary uploads and a React client with protected routes.',
+    image: '/images/ums.png',
+    alt: 'Dark terminal window with a live code editor',
+    href: '#booking',
   },
 ];
 
-export const EXPERIENCE: ExperienceItem[] = [
-  {
-    company: 'Diligent Corporation',
-    role: 'Software Development Engineer',
-    subtitle: 'Diligent One platform (Robotics, ACL AI Studio)',
-    location: 'Bengaluru, India',
-    period: 'Nov 2025 – Nov 2026',
-    highlights: [
-      {
-        label: 'API Migration & Backend',
-        detail:
-          'Contributed to migrating backend APIs from Ruby on Rails to Node.js/TypeScript. Triaged 130+ parity findings, audited 26 controllers for event-ordering issues, and closed RBAC and control-flow validation gaps in TypeScript/Express REST APIs.',
-      },
-      {
-        label: 'Frontend & Localization',
-        detail:
-          'Implemented new React UI features and resolved defects around folder-limit warnings, schedule-time validation, stale UI state after deletion, permission-gated actions, and localized messaging across 10 locales.',
-      },
-      {
-        label: 'Database Optimization',
-        detail:
-          'Fixed foreign-key failures in cascading deletes across jobs, tasks, robots, and result-data tables using Sequelize and PostgreSQL, and optimized legacy queries to improve database performance.',
-      },
-      {
-        label: 'Test Automation',
-        detail:
-          'Built API and UI E2E regression suites in TypeScript with Playwright, integrated into GitHub Actions and AWS CodeBuild across Commercial, Gov, SLED, and DOD environments—achieving a 98%+ pass rate across 9 deployment regions.',
-      },
-      {
-        label: 'AI-Assisted Monitoring & Security',
-        detail:
-          'Developed an MCP-based monitoring workflow across 9 AWS regions combining hourly Lambda HTTP 5xx checks, CloudWatch dashboards, and AI-assisted log analysis. Remediated 100+ Snyk vulnerabilities, fixed an S3 IAM ARN disclosure, and upgraded Docker images to Node.js 24.x and Amazon Linux 2023 for Wiz findings.',
-      },
-    ],
-  },
-];
+export const BIO = {
+  heading: 'About Hemdan.',
+  paragraphs: [
+    "I'm a software developer from Kerala, now working in Bengaluru. My day job is backend APIs, React interfaces and test automation on a multi-region AWS platform.",
+    'I care most about the boring parts that keep systems honest: authorisation checks, validation, regression suites and the alerts that tell you something broke before a customer does. I use AI tools daily for log analysis and debugging, and I review their output like any other code.',
+    'I speak English, Malayalam and Hindi, and I still read the logs myself.',
+  ],
+  resumeLabel: 'Download resume (PDF)',
+  resumeHref: '/Hemdan_MK_Resume.pdf',
+};
 
-export const TECH_STACK: TechCategory[] = [
-  {
-    title: 'Languages',
-    items: ['TypeScript', 'JavaScript', 'SQL', 'Java (Basic)', 'Python (Basic)'],
-  },
-  {
-    title: 'Backend',
-    items: [
-      'Node.js',
-      'Express.js',
-      'REST API design',
-      'Microservices architecture',
-      'JWT / OIDC',
-      'Google OAuth',
-      'Passport.js',
-      'Role-based authorization',
-      'API migration',
-    ],
-  },
-  {
-    title: 'Frontend',
-    items: [
-      'React.js',
-      'Redux Toolkit',
-      'HTML5',
-      'CSS3',
-      'Tailwind CSS',
-      'EJS',
-      'Responsive design',
-      'Localization (i18n)',
-      'Figma',
-    ],
-  },
-  {
-    title: 'Databases',
-    items: ['PostgreSQL', 'Sequelize ORM', 'MongoDB', 'DynamoDB', 'Redis'],
-  },
-  {
-    title: 'Cloud & Infrastructure',
-    items: [
-      'AWS Lambda',
-      'API Gateway',
-      'EventBridge',
-      'SQS / SNS',
-      'S3',
-      'ECS / Fargate',
-      'CloudWatch',
-      'AWS CDK',
-      'Docker',
-      'Nginx',
-      'PM2',
-    ],
-  },
-  {
-    title: 'Testing & Quality',
-    items: [
-      'Playwright',
-      'Jest',
-      'Postman',
-      'API regression testing',
-      'End-to-end testing',
-      'Integration testing',
-      'API parity testing',
-    ],
-  },
-  {
-    title: 'AI & Agentic Development',
-    items: [
-      'AI PDLC',
-      'LLM prompting',
-      'MCP (Model Context Protocol)',
-      'AI-assisted log analysis',
-      'Agentic workflows',
-      'GitHub Copilot',
-      'Claude Code',
-      'OpenAI Codex',
-      'Cursor',
-    ],
-  },
-  {
-    title: 'Tools & Integrations',
-    items: [
-      'CI/CD',
-      'GitHub Actions',
-      'AWS CodeBuild',
-      'Socket.IO',
-      'WebRTC',
-      'Razorpay',
-      'Cloudinary',
-      'Git',
-      'Snyk',
-      'Wiz',
-    ],
-  },
-];
-
-export const EDUCATION: EducationItem[] = [
-  {
-    degree: 'Full Stack Developer, Industry Training Program',
-    institution: 'Brototype',
-    location: 'Kozhikode, Kerala, India',
-    period: 'Aug 2024 – Oct 2025',
-    note: 'Full-stack training (Node.js, React, TypeScript, MongoDB); cut API response time by 30% via query optimization and caching.',
-  },
-  {
-    degree: 'B.Tech in Computer Science and Engineering',
-    institution: 'Rajagiri School of Engineering and Technology',
-    location: 'Kochi, India',
-    period: '2020 – 2024',
-  },
-];
+export const BOOKING = {
+  heading: "Let's build something.",
+  body1:
+    'Tell me the role or project, the stack, the team size and the timeline. A rough sketch of the problem is more useful than a polished brief.',
+  body2:
+    'Open to full-time engineering roles and selected freelance backend or full-stack work.',
+  ctaEmail: 'hemdanmkonline@gmail.com',
+  gmailSubject: 'Opportunity / Project Inquiry — Hemdan M K',
+  gmailBody:
+    'Hi Hemdan,\n\nI came across your portfolio and would like to connect.\n\nRole / Project:\nTech Stack:\nTeam Size & Timeline:\n\nBest regards,',
+};

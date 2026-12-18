@@ -40,8 +40,9 @@ export function CursorDot() {
       if (!visible) setVisible(true);
 
       const target = e.target as HTMLElement | null;
+      const ignoreCursor = target?.closest('[data-cursor-ignore]');
       const projectCard = target?.closest('[data-cursor="project"]');
-      setIsProjectHover(Boolean(projectCard));
+      setIsProjectHover(Boolean(projectCard) && !ignoreCursor);
     };
 
     const handleLeave = () => setVisible(false);

@@ -21,8 +21,9 @@ export interface ProjectItem {
   title: string;
   stack: string;
   result: string;
-  mediaType: 'video' | 'long-image' | 'image';
+  mediaType: 'video' | 'long-image' | 'image' | 'carousel';
   mediaSrc: string;
+  gallery?: string[];
   alt: string;
   href: string;
 }
@@ -56,10 +57,13 @@ export const STACK_MARQUEE = [
   'Express',
   'React',
   'PostgreSQL',
+  'pgvector',
+  'RAG',
   'AWS Lambda',
   'Playwright',
   'Docker',
   'Redis',
+  'BullMQ',
   'Socket.IO',
   'Sequelize',
   'Snyk',
@@ -84,8 +88,8 @@ export const WHAT_I_DO: WhatIDoItem[] = [
     index: '03',
     title: 'Cloud & AI Tooling',
     description:
-      'Multi-region AWS monitoring, CI pipelines and an MCP-based workflow that turns CloudWatch logs into faster root-cause analysis.',
-    tags: ['AWS Lambda', 'CloudWatch', 'Playwright', 'MCP'],
+      'Multi-region AWS monitoring, CI pipelines, permission-aware RAG, and an MCP-based workflow that turns CloudWatch logs into faster root-cause analysis.',
+    tags: ['AWS Lambda', 'CloudWatch', 'Playwright', 'MCP', 'RAG'],
   },
 ];
 
@@ -138,6 +142,27 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
 ];
 
 export const SELECTED_WORK: ProjectItem[] = [
+  {
+    id: 'orbitdesk',
+    title: 'OrbitDesk',
+    stack: 'TypeScript · React 19 · Express · GraphQL · PostgreSQL · pgvector · RAG · BullMQ · Redis · Stripe',
+    result:
+      'AI Business Workflow Intelligence Platform connecting Jira, Slack, Google Drive, and GitHub with permission-aware pgvector RAG, citation-backed AI synthesis, and durable BullMQ workflows gated by a human Approval Center.',
+    mediaType: 'carousel',
+    mediaSrc: '/images/orbitdesk/08-dashboard-graphite-dark.png',
+    gallery: [
+      '/images/orbitdesk/08-dashboard-graphite-dark.png',
+      '/images/orbitdesk/02-ai-assistant-studio.png',
+      '/images/orbitdesk/03-workflows-and-reports.png',
+      '/images/orbitdesk/04-jira-sync-history.png',
+      '/images/orbitdesk/05-approval-center.png',
+      '/images/orbitdesk/06-knowledge-graphql.png',
+      '/images/orbitdesk/07-billing-embedded-checkout.png',
+      '/images/orbitdesk/01-dashboard-liquid-glass.png',
+    ],
+    alt: 'OrbitDesk AI Business Workflow Intelligence Platform showcase',
+    href: 'https://github.com/Hemdan-MK/OrbitDesk',
+  },
   {
     id: 'codebattle',
     title: 'CodeBattle',

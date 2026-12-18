@@ -1,8 +1,107 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform, type MotionValue } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from 'motion/react';
+import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { BRAND, SELECTED_WORK, type ProjectItem } from '../data/portfolio';
 import { ScrollRevealText } from './ScrollRevealText';
+
+function CarouselVisual({ project }: { project: ProjectItem }) {
+  const images = project.gallery && project.gallery.length > 0 ? project.gallery : [project.mediaSrc];
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused || images.length <= 1) return;
+    const id = window.setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % images.length);
+    }, 3400);
+    return () => window.clearInterval(id);
+  }, [paused, images.length]);
+
+  const handlePrev = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setSlideIdx((prev) => (prev - 1 + images.length) % images.length);
+  };
+
+  const handleNext = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setSlideIdx((prev) => (prev + 1) % images.length);
+  };
+
+  return (
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="relative h-full w-full overflow-hidden bg-[hsl(0,0%,6%)]"
+    >
+      {/* Overlapping smooth crossfade (no black flash between slides) */}
+      <AnimatePresence initial={false}>
+        <motion.img
+          key={images[slideIdx]}
+          src={images[slideIdx]}
+          alt={`${project.alt} (${slideIdx + 1}/${images.length})`}
+          initial={{ opacity: 0, scale: 1.02 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+        />
+      </AnimatePresence>
+
+      {/* Interactive Prev / Next Arrows */}
+      <div
+        data-cursor-ignore="true"
+        className="absolute inset-x-3 top-1/2 z-10 flex -translate-y-1/2 items-center justify-between opacity-100 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100"
+      >
+        <button
+          type="button"
+          onClick={handlePrev}
+          aria-label="Previous screenshot"
+          className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/70 text-white backdrop-blur-md transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
+        >
+          <ChevronLeft className="h-4 w-4" />
+        </button>
+        <button
+          type="button"
+          onClick={handleNext}
+          aria-label="Next screenshot"
+          className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/70 text-white backdrop-blur-md transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
+        >
+          <ChevronRight className="h-4 w-4" />
+        </button>
+      </div>
+
+      {/* Clickable Slide Indicator Dots */}
+      <div
+        data-cursor-ignore="true"
+        className="absolute bottom-3 right-3 z-10 flex items-center gap-1.5 rounded-full border border-white/10 bg-black/70 px-2.5 py-1.5 backdrop-blur-md"
+      >
+        {images.map((src, i) => (
+          <button
+            key={src}
+            type="button"
+            aria-label={`View screenshot ${i + 1}`}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              setSlideIdx(i);
+            }}
+            className={`h-2 rounded-full transition-all duration-300 ${
+              i === slideIdx ? 'w-5 bg-[var(--primary)]' : 'w-2 bg-white/40 hover:bg-white/75'
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function ProjectVisual({
   project,
@@ -13,6 +112,10 @@ function ProjectVisual({
 }) {
   // Smooth scroll-driven vertical pan for the long CodeBattle screenshot
   const longImageY = useTransform(scrollYProgress, [0.08, 0.88], ['0%', '-62%']);
+
+  if (project.mediaType === 'carousel') {
+    return <CarouselVisual project={project} />;
+  }
 
   if (project.mediaType === 'video') {
     return (
@@ -76,6 +179,7 @@ export function SelectedWork() {
         className="section-h2 mt-4 text-[var(--foreground)]"
       />
 
+      {/* 2x2 Project Grid (4 projects) */}
       <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-2">
         {SELECTED_WORK.map((project, idx) => (
           <motion.a
@@ -84,11 +188,11 @@ export function SelectedWork() {
             target="_blank"
             rel="noopener noreferrer"
             data-cursor="project"
-            style={{ y: idx === 1 ? rightColY : leftColY }}
+            style={{ y: idx % 2 === 1 ? rightColY : leftColY }}
             initial={{ scale: 0.96 }}
             whileInView={{ scale: 1 }}
             viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.5, delay: idx * 0.08 }}
+            transition={{ duration: 0.5, delay: idx * 0.06 }}
             className="group block"
           >
             <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)]">
@@ -111,47 +215,41 @@ export function SelectedWork() {
             </div>
           </motion.a>
         ))}
-        {/* Cell 4 (bottom-right on 2x2, 4th on mobile 1x4): GitHub & LinkedIn project links */}
-        <motion.div
-          style={{ y: rightColY }}
-          initial={{ scale: 0.96 }}
-          whileInView={{ scale: 1 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5, delay: 0.24 }}
-          className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--card)]/75 p-7 backdrop-blur-sm md:p-8"
-        >
-          <div>
-            <p className="section-label">More work</p>
-            <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-[var(--foreground)] md:text-3xl">
-              Explore more builds &amp; code.
-            </h3>
-            <p className="mt-3 text-[16px] font-light leading-[1.65] text-[var(--muted-foreground)]">
-              Browse additional repositories, backend experiments, and full project breakdowns on GitHub and LinkedIn.
-            </p>
-          </div>
+      </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a
-              href={BRAND.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--background)] px-6 py-3 font-mono-code text-[var(--foreground)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
-            >
-              <span>More on GitHub</span>
-              <ArrowUpRight className="h-4 w-4 text-[var(--primary)]" />
-            </a>
+      {/* Bottom CTAs: GitHub Profile & LinkedIn Projects */}
+      <div className="mt-16 flex flex-col justify-between gap-6 rounded-xl border border-[var(--border)] bg-[var(--card)]/75 p-7 backdrop-blur-sm md:flex-row md:items-center md:p-8">
+        <div>
+          <p className="section-label">More work</p>
+          <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+            Explore more builds &amp; code.
+          </h3>
+          <p className="mt-1.5 text-[15px] font-light text-[var(--muted-foreground)]">
+            Browse additional repositories, backend experiments, and project breakdowns on GitHub and LinkedIn.
+          </p>
+        </div>
 
-            <a
-              href={BRAND.linkedinProjectsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--background)] px-6 py-3 font-mono-code text-[var(--foreground)] transition-colors hover:border-[#38BDF8] hover:text-[#38BDF8]"
-            >
-              <span>All Projects on LinkedIn</span>
-              <ArrowUpRight className="h-4 w-4 text-[#38BDF8]" />
-            </a>
-          </div>
-        </motion.div>
+        <div className="flex flex-wrap items-center gap-4">
+          <a
+            href={BRAND.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--background)] px-6 py-3 font-mono-code text-[var(--foreground)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
+          >
+            <span>More on GitHub</span>
+            <ArrowUpRight className="h-4 w-4 text-[var(--primary)]" />
+          </a>
+
+          <a
+            href={BRAND.linkedinProjectsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--background)] px-6 py-3 font-mono-code text-[var(--foreground)] transition-colors hover:border-[#38BDF8] hover:text-[#38BDF8]"
+          >
+            <span>All Projects on LinkedIn</span>
+            <ArrowUpRight className="h-4 w-4 text-[#38BDF8]" />
+          </a>
+        </div>
       </div>
     </section>
   );

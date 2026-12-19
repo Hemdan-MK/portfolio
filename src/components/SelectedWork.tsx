@@ -182,12 +182,8 @@ export function SelectedWork() {
       {/* 2x2 Project Grid (4 projects) */}
       <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-2">
         {SELECTED_WORK.map((project, idx) => (
-          <motion.a
+          <motion.article
             key={project.id}
-            href={project.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cursor="project"
             style={{ y: idx % 2 === 1 ? rightColY : leftColY }}
             initial={{ scale: 0.96 }}
             whileInView={{ scale: 1 }}
@@ -195,16 +191,50 @@ export function SelectedWork() {
             transition={{ duration: 0.5, delay: idx * 0.06 }}
             className="group block"
           >
-            <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)]">
+            <a
+              href={project.liveUrl ?? project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="project"
+              className="block aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)]"
+            >
               <ProjectVisual project={project} scrollYProgress={scrollYProgress} />
-            </div>
+            </a>
 
             <div className="mt-5">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-display text-2xl font-semibold tracking-tight text-[var(--foreground)] transition-colors group-hover:text-[var(--primary)]">
+                <a
+                  href={project.liveUrl ?? project.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-display text-2xl font-semibold tracking-tight text-[var(--foreground)] transition-colors hover:text-[var(--primary)]"
+                >
                   {project.title}
-                </h3>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--muted-foreground)] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--primary)]" />
+                </a>
+
+                <div className="flex items-center gap-2">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-full border border-[var(--primary)]/50 bg-[var(--primary)]/15 px-3 py-1 font-mono text-[11px] font-medium text-[var(--primary)] transition-colors hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)]"
+                    >
+                      <span>Live</span>
+                      <ArrowUpRight className="h-3 w-3" />
+                    </a>
+                  )}
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.title} GitHub repository`}
+                    className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1 font-mono text-[11px] text-[var(--muted-foreground)] transition-colors hover:border-[var(--foreground)]/40 hover:text-[var(--foreground)]"
+                  >
+                    <span>GitHub</span>
+                    <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                </div>
               </div>
               <p className="mt-2 font-mono-code text-[var(--primary)]">
                 {project.stack}
@@ -213,7 +243,7 @@ export function SelectedWork() {
                 {project.result}
               </p>
             </div>
-          </motion.a>
+          </motion.article>
         ))}
       </div>
 

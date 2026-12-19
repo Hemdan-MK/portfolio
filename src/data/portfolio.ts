@@ -26,6 +26,7 @@ export interface ProjectItem {
   gallery?: string[];
   alt: string;
   href: string;
+  liveUrl?: string;
 }
 
 export const BRAND = {
@@ -163,6 +164,7 @@ export const SELECTED_WORK: ProjectItem[] = [
     ],
     alt: 'OrbitDesk AI Business Workflow Intelligence Platform showcase',
     href: 'https://github.com/Hemdan-MK/OrbitDesk',
+    liveUrl: 'https://orbit-desk-taupe.vercel.app',
   },
   {
     id: 'codebattle',

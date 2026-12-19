@@ -152,6 +152,7 @@ export const SELECTED_WORK: ProjectItem[] = [
     mediaSrc: '/images/orbitdesk/08-dashboard-graphite-dark.png',
     gallery: [
       '/images/orbitdesk/08-dashboard-graphite-dark.png',
+      '/images/orbitdesk/00-login-liquid-glass.png',
       '/images/orbitdesk/02-ai-assistant-studio.png',
       '/images/orbitdesk/03-workflows-and-reports.png',
       '/images/orbitdesk/04-jira-sync-history.png',
